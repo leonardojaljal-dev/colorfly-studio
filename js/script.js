@@ -1,6 +1,6 @@
 const botonGenerar = document.querySelector("#generar-paleta");
 const listaColores = document.querySelector("#lista-colores");
-const cantidadColores = 6;
+const selectorCantidad = document.querySelector("#cantidad-colores");
 
 function generarColorHex() {
   const numeroAleatorio = Math.floor(Math.random() * 16777216);
@@ -53,6 +53,7 @@ function crearTarjetaColor(color) {
 
 function mostrarPaleta() {
   const formatoSeleccionado = obtenerFormatoSeleccionado();
+  const cantidadColores = Number(selectorCantidad.value);
 
   listaColores.replaceChildren();
 
