@@ -38,22 +38,24 @@ function generarColor(formato) {
 function crearTarjetaColor(color) {
   const tarjeta = document.createElement("li");
   const muestra = document.createElement("div");
-  const codigo = document.createElement("button");
+  const codigo = document.createElement("p");
+  const botonCopiar = document.createElement("button");
 
   tarjeta.classList.add("tarjeta-color");
   muestra.classList.add("muestra-color");
   codigo.classList.add("codigo-color");
+  botonCopiar.classList.add("boton-copiar");
 
-  codigo.type = "button";
+  botonCopiar.type = "button";
   muestra.style.backgroundColor = color;
   muestra.setAttribute("aria-hidden", "true");
-  codigo.setAttribute("aria-label", `Copiar color ${color}`);
   codigo.textContent = color;
-  codigo.addEventListener("click", function () {
+  botonCopiar.textContent = "Copiar";
+  botonCopiar.addEventListener("click", function () {
     copiarColor(color);
   });
 
-  tarjeta.append(muestra, codigo);
+  tarjeta.append(muestra, codigo, botonCopiar);
 
   return tarjeta;
 }

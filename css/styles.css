@@ -38,7 +38,25 @@ body > header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 24px 0;
+  padding: 32px 24px;
+  position: relative;
+  overflow: hidden;
+  background-image: url("../img/cerro-7-colores-sin-copyright.jpg");
+  background-position: center 55%;
+  background-size: cover;
+}
+
+body > header::before {
+  position: absolute;
+  inset: 0;
+  background-color: rgb(255 255 255 / 80%);
+  content: "";
+}
+
+body > header a,
+body > header p {
+  position: relative;
+  z-index: 1;
 }
 
 body > header a {
@@ -201,23 +219,20 @@ input:focus-visible {
 }
 
 .codigo-color {
-  width: 100%;
   margin: 0;
   padding: 10px;
-  border: 0;
-  border-radius: 0;
   color: var(--texto);
   background-color: var(--blanco);
-  cursor: pointer;
   font-family: monospace;
   font-weight: bold;
   text-align: center;
 }
 
-.codigo-color:hover,
-.codigo-color:active {
-  color: var(--texto);
-  background-color: var(--fondo);
+.boton-copiar {
+  width: calc(100% - 20px);
+  margin: 0 10px 10px;
+  padding: 8px;
+  font-size: 0.9rem;
 }
 
 #toast {
@@ -263,6 +278,7 @@ body > footer {
     align-items: flex-start;
     flex-direction: column;
     gap: 4px;
+    padding: 24px 16px;
   }
 
   main > section {
