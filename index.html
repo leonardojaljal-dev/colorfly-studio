@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta
+      name="description"
+      content="Colorfly Studio, un generador interactivo de paletas de colores."
+    >
+    <title>Colorfly Studio | Generador de paletas</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/script.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <a href="#contenido-principal" aria-label="Colorfly Studio, ir al contenido principal">
+        Colorfly Studio
+      </a>
+      <p>Encuentra combinaciones de color para tu próximo proyecto.</p>
+    </header>
+
+    <main id="contenido-principal">
+      <section aria-labelledby="titulo-generador">
+        <header>
+          <p>Generador de paletas</p>
+          <h1 id="titulo-generador">Crea una paleta a tu medida</h1>
+          <p>Elige la cantidad de colores y el formato de sus códigos.</p>
+        </header>
+
+        <form id="controles-paleta">
+          <div>
+            <label for="cantidad-colores">Cantidad de colores</label>
+            <select id="cantidad-colores" name="cantidad-colores">
+              <option value="6" selected>6 colores</option>
+              <option value="8">8 colores</option>
+              <option value="9">9 colores</option>
+            </select>
+          </div>
+
+          <fieldset>
+            <legend>Formato del código de color</legend>
+
+            <label>
+              <input type="radio" name="formato-color" value="hex" checked>
+              HEX
+            </label>
+
+            <label>
+              <input type="radio" name="formato-color" value="hsl">
+              HSL
+            </label>
+          </fieldset>
+
+          <button id="generar-paleta" type="button">Generar paleta</button>
+        </form>
+      </section>
+
+      <section aria-labelledby="titulo-paleta">
+        <h2 id="titulo-paleta">Tu paleta</h2>
+        <p id="instrucciones-paleta">
+          Genera una paleta para ver aquí tus colores.
+        </p>
+        <ul
+          id="lista-colores"
+          aria-describedby="instrucciones-paleta"
+          aria-live="polite"
+          aria-busy="false"
+        ></ul>
+      </section>
+    </main>
+
+    <footer>
+      <p>Colorfly Studio</p>
+    </footer>
+
+    <div id="toast" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+  </body>
+</html>
