@@ -1,6 +1,8 @@
 const botonGenerar = document.querySelector("#generar-paleta");
 const listaColores = document.querySelector("#lista-colores");
 const selectorCantidad = document.querySelector("#cantidad-colores");
+const toast = document.querySelector("#toast");
+let temporizadorToast;
 
 function generarColorHex() {
   const numeroAleatorio = Math.floor(Math.random() * 16777216);
@@ -36,19 +38,43 @@ function generarColor(formato) {
 function crearTarjetaColor(color) {
   const tarjeta = document.createElement("li");
   const muestra = document.createElement("div");
-  const codigo = document.createElement("p");
+  const codigo = document.createElement("button");
 
   tarjeta.classList.add("tarjeta-color");
   muestra.classList.add("muestra-color");
   codigo.classList.add("codigo-color");
 
+  codigo.type = "button";
   muestra.style.backgroundColor = color;
   muestra.setAttribute("aria-hidden", "true");
+  codigo.setAttribute("aria-label", `Copiar color ${color}`);
   codigo.textContent = color;
+  codigo.addEventListener("click", function () {
+    copiarColor(color);
+  });
 
   tarjeta.append(muestra, codigo);
 
   return tarjeta;
+}
+
+async function copiarColor(color) {
+  try {
+    await navigator.clipboard.writeText(color);
+    mostrarMensajeCopia();
+  } catch (error) {
+    console.error("No se pudo copiar el color.", error);
+  }
+}
+
+function mostrarMensajeCopia() {
+  clearTimeout(temporizadorToast);
+  toast.textContent = "Color copiado";
+  toast.hidden = false;
+
+  temporizadorToast = setTimeout(function () {
+    toast.hidden = true;
+  }, 2000);
 }
 
 function mostrarPaleta() {
