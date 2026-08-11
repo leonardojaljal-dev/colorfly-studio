@@ -181,6 +181,33 @@ input:focus-visible {
   color: var(--texto-suave);
 }
 
+#lista-colores {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 16px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tarjeta-color {
+  overflow: hidden;
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+}
+
+.muestra-color {
+  height: 120px;
+}
+
+.codigo-color {
+  margin: 0;
+  padding: 10px;
+  font-family: monospace;
+  font-weight: bold;
+  text-align: center;
+}
+
 body > footer {
   padding-bottom: 32px;
   text-align: center;
@@ -198,6 +225,10 @@ body > footer {
 
   h1 {
     font-size: 2rem;
+  }
+
+  #lista-colores {
+    grid-template-columns: repeat(3, 1fr);
   }
 }
 
@@ -230,5 +261,9 @@ body > footer {
 
   h1 {
     font-size: 1.75rem;
+  }
+
+  #lista-colores {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
