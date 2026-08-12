@@ -40,8 +40,8 @@ Este proyecto fue desarrollado como trabajo integrador del Módulo 1 de Henry, c
 
 ## Demostración
 
-- GitHub Pages: Próximamente.
-- Captura del proyecto: Próximamente.
+- GitHub Pages: [Ver Colorfly Studio publicado en GitHub Pages](https://leonardojaljal-dev.github.io/colorfly-studio/).
+- Captura del proyecto: ![Captura de Colorfly Studio](img/captura-colorfly-studio.png)
 
 ## Autor
 
