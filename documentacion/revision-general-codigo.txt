@@ -1,0 +1,61 @@
+REVISIÓN GENERAL DEL CÓDIGO - COLORFLY STUDIO
+
+Comprobaciones realizadas
+
+- git diff --check: sin errores.
+- Sintaxis de JavaScript: correcta.
+- Rutas de CSS, JavaScript e imagen: válidas.
+- IDs del HTML: todos únicos.
+- Referencias entre HTML, CSS y JavaScript: coherentes.
+
+Problemas reales encontrados
+
+No se encontraron errores funcionales en la generación de paletas, los formatos HEX y HSL, las cantidades de colores, el copiado, el toast o el bloqueo.
+
+Se encontraron dos detalles menores de accesibilidad:
+
+1. Los botones “Copiar” tienen el mismo nombre accesible. Para lectores de pantalla no queda claro qué color copia cada botón.
+2. Al bloquear o desbloquear, se vuelve a renderizar toda la lista de tarjetas. El botón que tenía el foco es eliminado del DOM, por lo que un usuario de teclado podría perder su posición.
+
+También hay un texto ligeramente desactualizado: la aplicación genera una paleta al cargar, pero el texto de instrucciones indica “Genera una paleta para ver aquí tus colores”.
+
+Código innecesario o duplicado
+
+- aria-busy="false" no cambia durante la generación.
+- La regla #toast[hidden] { display: none; } refuerza el comportamiento nativo del atributo hidden.
+- En la media query de hasta 480px, #controles-paleta { grid-template-columns: 1fr; } no cambia el formulario porque ya se muestra en una sola columna.
+- En la misma media query, select { width: 100%; } repite una regla existente.
+- .codigo-color repite el mismo fondo claro de la tarjeta, aunque expresa claramente la intención visual.
+
+Observaciones opcionales
+
+- El HTML usa una estructura semántica correcta.
+- La jerarquía de encabezados es lógica.
+- Los label, fieldset y legend están correctamente utilizados.
+- Los botones tienen type="button".
+- Los botones de bloqueo usan aria-pressed y aria-label actualizados.
+- Los estilos de foco son visibles.
+- Las media queries son simples y adecuadas.
+- La extensión actual de CSS y JavaScript es razonable para un proyecto inicial.
+- La generación HEX y HSL utiliza rangos válidos.
+- Los eventos se registran una sola vez por elemento activo.
+- El arreglo coloresPaleta evita errores de índices al cambiar entre 6, 8 y 9 colores.
+
+Archivos que podrían requerir cambios menores
+
+- js/script.js: agregar un aria-label descriptivo a los botones Copiar y conservar el foco al bloquear o desbloquear.
+- index.html: actualizar opcionalmente el texto de instrucciones o retirar aria-busy.
+- css/styles.css: limpiar reglas redundantes de forma opcional.
+
+Evaluación general
+
+Requiere limpieza menor.
+
+La aplicación está funcional, clara y coherente con un proyecto inicial. No necesita correcciones estructurales ni una reescritura.
+
+Cambios mínimos recomendados
+
+1. Agregar a cada botón Copiar un aria-label que incluya su código de color.
+2. Evitar perder el foco al bloquear o desbloquear.
+3. Actualizar opcionalmente el texto de instrucciones.
+4. Dejar las redundancias CSS para una limpieza posterior.
