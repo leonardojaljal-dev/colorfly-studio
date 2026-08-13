@@ -214,6 +214,10 @@ input:focus-visible {
   border-radius: 6px;
 }
 
+.tarjeta-color.bloqueada {
+  border-color: var(--acento);
+}
+
 .muestra-color {
   height: 120px;
 }
@@ -228,7 +232,8 @@ input:focus-visible {
   text-align: center;
 }
 
-.boton-copiar {
+.boton-copiar,
+.boton-bloquear {
   width: calc(100% - 20px);
   margin: 0 10px 10px;
   padding: 8px;
