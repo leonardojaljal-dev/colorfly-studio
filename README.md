@@ -21,6 +21,13 @@ Este proyecto fue desarrollado como trabajo integrador del Módulo 1 de Henry, c
 - CSS
 - JavaScript
 
+## Decisiones técnicas
+
+- Se utilizó HTML semántico para organizar el contenido y facilitar su comprensión.
+- Los estilos se desarrollaron con CSS y media queries para adaptar la interfaz a diferentes tamaños de pantalla.
+- La generación y visualización de los colores se realizó dinámicamente con JavaScript.
+- Se incorporó la API del portapapeles para copiar cada código y un toast como confirmación visual.
+
 ## Cómo utilizarlo localmente
 
 1. Descarga o clona este repositorio.
@@ -29,6 +36,15 @@ Este proyecto fue desarrollado como trabajo integrador del Módulo 1 de Henry, c
 4. Selecciona la cantidad de colores y el formato que quieras usar.
 5. Presiona “Generar paleta” para crear nuevos colores.
 6. Usa el botón “Copiar” de cada tarjeta para guardar su código en el portapapeles.
+
+## Despliegue en GitHub Pages
+
+1. Subir el proyecto a un repositorio público de GitHub.
+2. Abrir la sección `Settings` del repositorio.
+3. Ingresar en `Pages`.
+4. Seleccionar `Deploy from a branch`.
+5. Elegir la rama `main` y la carpeta `/ (root)`.
+6. Guardar la configuración y esperar a que GitHub publique la aplicación.
 
 ## Estructura del proyecto
 
@@ -40,7 +56,7 @@ Este proyecto fue desarrollado como trabajo integrador del Módulo 1 de Henry, c
 
 ## Demostración
 
-- GitHub Pages: [Ver Colorfly Studio publicado en GitHub Pages](https://leonardojaljal-dev.github.io/colorfly-studio/).
+- GitHub Pages: [Ver Colorfly Studio publicado en GitHub Pages](https://leonardojaljal-dev.github.io/ProyectoM1_LeonardoJaljal/).
 - Captura del proyecto: ![Captura de Colorfly Studio](img/captura-colorfly-studio.png)
 
 ## Autor
