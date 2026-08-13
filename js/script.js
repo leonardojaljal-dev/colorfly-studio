@@ -36,7 +36,7 @@ function generarColor(formato) {
   return generarColorHex();
 }
 
-function crearTarjetaColor(color) {
+function crearTarjetaColor(color, indice) {
   const tarjeta = document.createElement("li");
   const muestra = document.createElement("div");
   const codigo = document.createElement("p");
@@ -59,7 +59,9 @@ function crearTarjetaColor(color) {
   muestra.setAttribute("aria-hidden", "true");
   codigo.textContent = color.valor;
   botonCopiar.textContent = "Copiar";
+  botonCopiar.setAttribute("aria-label", `Copiar color ${color.valor}`);
   botonBloquear.textContent = color.bloqueado ? "Desbloquear" : "Bloquear";
+  botonBloquear.dataset.indice = String(indice);
   botonBloquear.setAttribute("aria-pressed", color.bloqueado);
   botonBloquear.setAttribute(
     "aria-label",
@@ -69,7 +71,7 @@ function crearTarjetaColor(color) {
     copiarColor(color.valor);
   });
   botonBloquear.addEventListener("click", function () {
-    cambiarBloqueo(color);
+    cambiarBloqueo(color, indice);
   });
 
   tarjeta.append(muestra, codigo, botonCopiar, botonBloquear);
@@ -96,19 +98,27 @@ function mostrarMensajeCopia() {
   }, 2000);
 }
 
-function mostrarTarjetas() {
+function mostrarTarjetas(indiceFoco) {
   listaColores.replaceChildren();
 
-  coloresPaleta.forEach(function (color) {
-    const tarjeta = crearTarjetaColor(color);
+  coloresPaleta.forEach(function (color, indice) {
+    const tarjeta = crearTarjetaColor(color, indice);
 
     listaColores.append(tarjeta);
   });
+
+  if (indiceFoco !== undefined) {
+    const botonBloquear = document.querySelector(
+      `.boton-bloquear[data-indice="${indiceFoco}"]`,
+    );
+
+    botonBloquear.focus();
+  }
 }
 
-function cambiarBloqueo(color) {
+function cambiarBloqueo(color, indice) {
   color.bloqueado = !color.bloqueado;
-  mostrarTarjetas();
+  mostrarTarjetas(indice);
 }
 
 function mostrarPaleta(reiniciarBloqueos = false) {
