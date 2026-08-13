@@ -11,6 +11,7 @@ Este proyecto fue desarrollado como trabajo integrador del Módulo 1 de Henry, c
 - Generación de paletas aleatorias.
 - Selección de 6, 8 o 9 colores.
 - Visualización de códigos en formato HEX o HSL.
+- Bloqueo individual de colores para conservarlos al generar una nueva paleta.
 - Copiado individual de cada código mediante el botón “Copiar”.
 - Toast de confirmación con el mensaje “Color copiado”.
 - Diseño responsive y navegación mediante teclado.
@@ -26,6 +27,7 @@ Este proyecto fue desarrollado como trabajo integrador del Módulo 1 de Henry, c
 - Se utilizó HTML semántico para organizar el contenido y facilitar su comprensión.
 - Los estilos se desarrollaron con CSS y media queries para adaptar la interfaz a diferentes tamaños de pantalla.
 - La generación y visualización de los colores se realizó dinámicamente con JavaScript.
+- Se utilizó un estado de bloqueo asociado a cada color para conservar los seleccionados durante una nueva generación.
 - Se incorporó la API del portapapeles para copiar cada código y un toast como confirmación visual.
 
 ## Cómo utilizarlo localmente
