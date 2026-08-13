@@ -1,9 +1,12 @@
 :root {
-  --fondo: #f3f4f6;
-  --blanco: #ffffff;
-  --texto: #30343b;
-  --texto-suave: #606873;
-  --borde: #d7dce2;
+  --fondo: #f0e9de;
+  --blanco: #fffdf9;
+  --panel-generador: #fffaf4;
+  --panel-paleta: #faf5ed;
+  --controles: #f3e4d0;
+  --texto: #3d362f;
+  --texto-suave: #6e6257;
+  --borde: #ddcdbb;
   --acento: #526d82;
   --acento-oscuro: #3f586b;
 }
@@ -82,7 +85,7 @@ main > section {
   padding: 32px;
   border: 1px solid var(--borde);
   border-radius: 10px;
-  background-color: var(--blanco);
+  background-color: var(--panel-paleta);
 }
 
 main > section:first-child {
@@ -90,6 +93,7 @@ main > section:first-child {
   grid-template-columns: 1fr 1fr;
   gap: 40px;
   align-items: center;
+  background-color: var(--panel-generador);
 }
 
 h1,
@@ -124,7 +128,7 @@ section header p:first-child {
   padding: 24px;
   border: 1px solid var(--borde);
   border-radius: 10px;
-  background-color: #fafafa;
+  background-color: var(--controles);
 }
 
 #controles-paleta > div {
@@ -212,6 +216,7 @@ input:focus-visible {
   overflow: hidden;
   border: 1px solid var(--borde);
   border-radius: 6px;
+  background-color: var(--blanco);
 }
 
 .tarjeta-color.bloqueada {
